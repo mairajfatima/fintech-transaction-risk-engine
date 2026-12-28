@@ -28,13 +28,13 @@ Thumbs.db
 
 # Raw and processed data must stay out of Git
 data/raw/
-data/processed/
+data/processed/*
 *.parquet
 *.feather
 *.xlsx
 
 # Generated model artifacts and temporary files
-models/
+models/*
 *.pkl
 *.joblib
 *.model
@@ -44,6 +44,22 @@ models/
 temp/
 tmp/
 
-# Keep generated reports local too
+# Keep generated reports local unless explicitly approved below
 reports/*
-!reports/.gitkeep
+
+# Approved publication artifacts
+!data/processed/split_summary.json
+!models/lightgbm_v2.joblib
+!models/logistic_regression_v2.joblib
+!reports/amount_by_fraud.png
+!reports/amount_distribution.csv
+!reports/amount_distribution.png
+!reports/eda_summary.json
+!reports/fraud_by_type.csv
+!reports/fraud_by_type.png
+!reports/fraud_rate_by_step.png
+!reports/fraud_summary.csv
+!reports/model_evaluation_v2.json
+!reports/schema_and_missing_values.csv
+!reports/step_distribution.csv
+!reports/transactions_by_step.png

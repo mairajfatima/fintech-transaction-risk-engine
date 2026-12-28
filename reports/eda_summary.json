@@ -1,0 +1,76 @@
+{
+  "rows": 6362620,
+  "columns": [
+    "step",
+    "type",
+    "amount",
+    "nameOrig",
+    "oldbalanceOrg",
+    "newbalanceOrig",
+    "nameDest",
+    "oldbalanceDest",
+    "newbalanceDest",
+    "isFraud",
+    "isFlaggedFraud"
+  ],
+  "data_types": {
+    "step": "int32",
+    "type": "string",
+    "amount": "float64",
+    "nameOrig": "string",
+    "oldbalanceOrg": "float64",
+    "newbalanceOrig": "float64",
+    "nameDest": "string",
+    "oldbalanceDest": "float64",
+    "newbalanceDest": "float64",
+    "isFraud": "int8",
+    "isFlaggedFraud": "int8"
+  },
+  "missing_values_by_column": {
+    "step": 0,
+    "type": 0,
+    "amount": 0,
+    "nameOrig": 0,
+    "oldbalanceOrg": 0,
+    "newbalanceOrig": 0,
+    "nameDest": 0,
+    "oldbalanceDest": 0,
+    "newbalanceDest": 0,
+    "isFraud": 0,
+    "isFlaggedFraud": 0
+  },
+  "duplicate_records": 0,
+  "duplicate_method": "64-bit pandas row hashes stored in a temporary SQLite index; hash collisions are theoretically possible, so this is a practical hash-based check rather than mathematical proof of equality.",
+  "fraud_counts": {
+    "non_fraud": 6354407,
+    "fraud": 8213
+  },
+  "fraud_percentages": {
+    "non_fraud": 99.87091795518198,
+    "fraud": 0.12908204481801522
+  },
+  "amount_summary": {
+    "count": 6362620,
+    "minimum": 0.0,
+    "maximum": 92445516.64,
+    "mean": 179861.90354913071,
+    "standard_deviation": 603858.184009351,
+    "note": "Mean and standard deviation are computed from streaming sums; quantiles are not retained in memory."
+  },
+  "chunk_size": 100000,
+  "domain_notes": {
+    "target": "isFraud",
+    "exclude_from_model_features": [
+      "isFlaggedFraud",
+      "oldbalanceOrg",
+      "newbalanceOrig",
+      "oldbalanceDest",
+      "newbalanceDest"
+    ],
+    "retain_for_possible_historical_feature_engineering": [
+      "nameOrig",
+      "nameDest"
+    ],
+    "raw_identifiers_as_predictors": false
+  }
+}

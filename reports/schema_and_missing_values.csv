@@ -1,0 +1,12 @@
+column,dtype,missing_values
+step,int32,0
+type,string,0
+amount,float64,0
+nameOrig,string,0
+oldbalanceOrg,float64,0
+newbalanceOrig,float64,0
+nameDest,string,0
+oldbalanceDest,float64,0
+newbalanceDest,float64,0
+isFraud,int8,0
+isFlaggedFraud,int8,0

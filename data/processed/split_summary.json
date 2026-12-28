@@ -1,0 +1,56 @@
+{
+  "total_rows": 6362620,
+  "observed_steps": 743,
+  "boundaries": {
+    "train_last_step": 323,
+    "validation_last_step": 377,
+    "test_last_step": 743
+  },
+  "split_method": "Whole-step chronological boundaries nearest cumulative 70% and 85% row targets.",
+  "features": [
+    "amount",
+    "amount_log",
+    "step",
+    "type_CASH_IN",
+    "type_CASH_OUT",
+    "type_DEBIT",
+    "type_PAYMENT",
+    "type_TRANSFER",
+    "sender_previous_tx_count",
+    "receiver_previous_tx_count",
+    "sender_previous_avg_amount",
+    "amount_vs_sender_previous_avg",
+    "sender_history_available",
+    "receiver_history_available"
+  ],
+  "target": "isFraud",
+  "splits": {
+    "train": {
+      "first_step": 1,
+      "last_step": 323,
+      "rows": 4463587,
+      "fraud": 3643,
+      "non_fraud": 4459944,
+      "fraud_percentage": 0.08161597387930379,
+      "row_percentage": 70.15328591052113
+    },
+    "validation": {
+      "first_step": 324,
+      "last_step": 377,
+      "rows": 943289,
+      "fraud": 560,
+      "non_fraud": 942729,
+      "fraud_percentage": 0.059366747624535,
+      "row_percentage": 14.825480698202941
+    },
+    "test": {
+      "first_step": 378,
+      "last_step": 743,
+      "rows": 955744,
+      "fraud": 4010,
+      "non_fraud": 951734,
+      "fraud_percentage": 0.4195684199953125,
+      "row_percentage": 15.02123339127592
+    }
+  }
+}

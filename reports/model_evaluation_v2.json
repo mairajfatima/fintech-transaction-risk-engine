@@ -1,0 +1,512 @@
+{
+  "dataset": "PaySim synthetic mobile-money transactions",
+  "target": "isFraud",
+  "features": [
+    "amount",
+    "amount_log",
+    "step",
+    "type_CASH_IN",
+    "type_CASH_OUT",
+    "type_DEBIT",
+    "type_PAYMENT",
+    "type_TRANSFER",
+    "sender_previous_tx_count",
+    "receiver_previous_tx_count",
+    "sender_previous_avg_amount",
+    "amount_vs_sender_previous_avg",
+    "sender_history_available",
+    "receiver_history_available"
+  ],
+  "excluded_predictors": [
+    "isFraud (target)",
+    "isFlaggedFraud",
+    "oldbalanceOrg",
+    "newbalanceOrig",
+    "oldbalanceDest",
+    "newbalanceDest",
+    "nameOrig",
+    "nameDest",
+    "row_id"
+  ],
+  "split_summary": {
+    "total_rows": 6362620,
+    "observed_steps": 743,
+    "boundaries": {
+      "train_last_step": 323,
+      "validation_last_step": 377,
+      "test_last_step": 743
+    },
+    "split_method": "Whole-step chronological boundaries nearest cumulative 70% and 85% row targets.",
+    "features": [
+      "amount",
+      "amount_log",
+      "step",
+      "type_CASH_IN",
+      "type_CASH_OUT",
+      "type_DEBIT",
+      "type_PAYMENT",
+      "type_TRANSFER",
+      "sender_previous_tx_count",
+      "receiver_previous_tx_count",
+      "sender_previous_avg_amount",
+      "amount_vs_sender_previous_avg",
+      "sender_history_available",
+      "receiver_history_available"
+    ],
+    "target": "isFraud",
+    "splits": {
+      "train": {
+        "first_step": 1,
+        "last_step": 323,
+        "rows": 4463587,
+        "fraud": 3643,
+        "non_fraud": 4459944,
+        "fraud_percentage": 0.08161597387930379,
+        "row_percentage": 70.15328591052113
+      },
+      "validation": {
+        "first_step": 324,
+        "last_step": 377,
+        "rows": 943289,
+        "fraud": 560,
+        "non_fraud": 942729,
+        "fraud_percentage": 0.059366747624535,
+        "row_percentage": 14.825480698202941
+      },
+      "test": {
+        "first_step": 378,
+        "last_step": 743,
+        "rows": 955744,
+        "fraud": 4010,
+        "non_fraud": 951734,
+        "fraud_percentage": 0.4195684199953125,
+        "row_percentage": 15.02123339127592
+      }
+    }
+  },
+  "training_sample": {
+    "training_rows_seen": 4463587,
+    "sample_rows": 226714,
+    "sample_fraud": 3643,
+    "sample_non_fraud": 223071,
+    "negative_sampling_fraction": 0.05,
+    "random_seed": 42,
+    "chunk_size": 100000
+  },
+  "model_parameters": {
+    "logistic_regression": {
+      "class_weight": "balanced",
+      "solver": "lbfgs",
+      "max_iter": 500,
+      "C": 1.0,
+      "random_state": 42
+    },
+    "lightgbm": {
+      "objective": "binary",
+      "metric": "average_precision",
+      "n_estimators": 500,
+      "learning_rate": 0.05,
+      "num_leaves": 31,
+      "min_child_samples": 30,
+      "scale_pos_weight": 61.232775185286854,
+      "early_stopping_rounds": 50,
+      "early_stopping_metric": "average_precision",
+      "early_stopping_first_metric_only": true,
+      "best_iteration": 107,
+      "random_state": 42,
+      "n_jobs": 2
+    }
+  },
+  "threshold_method": "For each model, select the validation threshold that maximizes F2; F2 weights recall more than precision. Test data is not used to choose thresholds.",
+  "selected_model_by_validation_average_precision": "lightgbm",
+  "selected_model_threshold": 0.982083611869644,
+  "validation_metrics": {
+    "logistic_regression": {
+      "average_precision": 0.008621579791725103,
+      "precision": 0.013269999246022771,
+      "recall": 0.3142857142857143,
+      "f2_score": 0.05676320712120235,
+      "confusion_matrix_labels_0_1": [
+        [
+          929642,
+          13087
+        ],
+        [
+          384,
+          176
+        ]
+      ],
+      "non_fraud_support": 942729,
+      "fraud_support": 560,
+      "fraud_detected": 176,
+      "fraud_missed": 384,
+      "false_positives": 13087,
+      "threshold": 0.8759232759475708,
+      "best_iteration": null
+    },
+    "lightgbm": {
+      "average_precision": 0.18771794393519356,
+      "precision": 0.7076923076923077,
+      "recall": 0.16428571428571428,
+      "f2_score": 0.1940928270042194,
+      "confusion_matrix_labels_0_1": [
+        [
+          942691,
+          38
+        ],
+        [
+          468,
+          92
+        ]
+      ],
+      "non_fraud_support": 942729,
+      "fraud_support": 560,
+      "fraud_detected": 92,
+      "fraud_missed": 468,
+      "false_positives": 38,
+      "threshold": 0.982083611869644,
+      "best_iteration": 107
+    }
+  },
+  "validation_threshold_tradeoffs": {
+    "candidate_thresholds": [
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      0.95,
+      0.98,
+      0.99
+    ],
+    "logistic_regression": [
+      {
+        "threshold": 0.25,
+        "precision": 0.001491843507778126,
+        "recall": 0.9857142857142858,
+        "f2_score": 0.007414332226556204,
+        "fraud_detected": 552,
+        "fraud_missed": 8,
+        "false_positives": 369460
+      },
+      {
+        "threshold": 0.5,
+        "precision": 0.004893066594870474,
+        "recall": 0.7464285714285714,
+        "f2_score": 0.023840213535309747,
+        "fraud_detected": 418,
+        "fraud_missed": 142,
+        "false_positives": 85009
+      },
+      {
+        "threshold": 0.75,
+        "precision": 0.005613323430269096,
+        "recall": 0.7017857142857142,
+        "f2_score": 0.027196478990200956,
+        "fraud_detected": 393,
+        "fraud_missed": 167,
+        "false_positives": 69619
+      },
+      {
+        "threshold": 0.9,
+        "precision": 0.013100436681222707,
+        "recall": 0.2625,
+        "f2_score": 0.054602184087363496,
+        "fraud_detected": 147,
+        "fraud_missed": 413,
+        "false_positives": 11074
+      },
+      {
+        "threshold": 0.95,
+        "precision": 0.013907110994489635,
+        "recall": 0.18928571428571428,
+        "f2_score": 0.05374163455688501,
+        "fraud_detected": 106,
+        "fraud_missed": 454,
+        "false_positives": 7516
+      },
+      {
+        "threshold": 0.98,
+        "precision": 0.013880965963110857,
+        "recall": 0.13035714285714287,
+        "f2_score": 0.04867315642085612,
+        "fraud_detected": 73,
+        "fraud_missed": 487,
+        "false_positives": 5186
+      },
+      {
+        "threshold": 0.99,
+        "precision": 0.015580736543909348,
+        "recall": 0.11785714285714285,
+        "f2_score": 0.05095738109944411,
+        "fraud_detected": 66,
+        "fraud_missed": 494,
+        "false_positives": 4170
+      }
+    ],
+    "lightgbm": [
+      {
+        "threshold": 0.25,
+        "precision": 0.004593410631569786,
+        "recall": 0.8482142857142857,
+        "f2_score": 0.02248009919639561,
+        "fraud_detected": 475,
+        "fraud_missed": 85,
+        "false_positives": 102934
+      },
+      {
+        "threshold": 0.5,
+        "precision": 0.02292768959435626,
+        "recall": 0.7196428571428571,
+        "f2_score": 0.10168037543523237,
+        "fraud_detected": 403,
+        "fraud_missed": 157,
+        "false_positives": 17174
+      },
+      {
+        "threshold": 0.75,
+        "precision": 0.036463253353485735,
+        "recall": 0.6892857142857143,
+        "f2_score": 0.15047559644472164,
+        "fraud_detected": 386,
+        "fraud_missed": 174,
+        "false_positives": 10200
+      },
+      {
+        "threshold": 0.9,
+        "precision": 0.037722703294515776,
+        "recall": 0.6767857142857143,
+        "f2_score": 0.15422804590217304,
+        "fraud_detected": 379,
+        "fraud_missed": 181,
+        "false_positives": 9668
+      },
+      {
+        "threshold": 0.95,
+        "precision": 0.037747153984421807,
+        "recall": 0.675,
+        "f2_score": 0.1542353517218867,
+        "fraud_detected": 378,
+        "fraud_missed": 182,
+        "false_positives": 9636
+      },
+      {
+        "threshold": 0.98,
+        "precision": 0.109375,
+        "recall": 0.225,
+        "f2_score": 0.1857311320754717,
+        "fraud_detected": 126,
+        "fraud_missed": 434,
+        "false_positives": 1026
+      },
+      {
+        "threshold": 0.99,
+        "precision": 0.9393939393939394,
+        "recall": 0.11071428571428571,
+        "f2_score": 0.1344319167389419,
+        "fraud_detected": 62,
+        "fraud_missed": 498,
+        "false_positives": 4
+      }
+    ]
+  },
+  "test_metrics_at_validation_threshold": {
+    "logistic_regression": {
+      "average_precision": 0.16759582788343644,
+      "precision": 0.17691962281095644,
+      "recall": 0.2947630922693267,
+      "f2_score": 0.26011179085427577,
+      "confusion_matrix_labels_0_1": [
+        [
+          946235,
+          5499
+        ],
+        [
+          2828,
+          1182
+        ]
+      ],
+      "non_fraud_support": 951734,
+      "fraud_support": 4010,
+      "fraud_detected": 1182,
+      "fraud_missed": 2828,
+      "false_positives": 5499,
+      "threshold": 0.8759232759475708,
+      "best_iteration": null
+    },
+    "lightgbm": {
+      "average_precision": 0.4142076475041951,
+      "precision": 0.9572538860103627,
+      "recall": 0.18428927680798005,
+      "f2_score": 0.2197834879847728,
+      "confusion_matrix_labels_0_1": [
+        [
+          951701,
+          33
+        ],
+        [
+          3271,
+          739
+        ]
+      ],
+      "non_fraud_support": 951734,
+      "fraud_support": 4010,
+      "fraud_detected": 739,
+      "fraud_missed": 3271,
+      "false_positives": 33,
+      "threshold": 0.982083611869644,
+      "best_iteration": 107
+    }
+  },
+  "global_feature_importance": {
+    "logistic_regression": [
+      {
+        "feature": "transaction_type__type_PAYMENT",
+        "importance": -7.116394996643066,
+        "method": "Signed Logistic Regression coefficients (numeric features standardized; transaction-type one-hot features not standardized; ranked by absolute coefficient magnitude; global associations, not causal effects)."
+      },
+      {
+        "feature": "transaction_type__type_CASH_IN",
+        "importance": -4.8896589279174805,
+        "method": "Signed Logistic Regression coefficients (numeric features standardized; transaction-type one-hot features not standardized; ranked by absolute coefficient magnitude; global associations, not causal effects)."
+      },
+      {
+        "feature": "transaction_type__type_TRANSFER",
+        "importance": 4.29587984085083,
+        "method": "Signed Logistic Regression coefficients (numeric features standardized; transaction-type one-hot features not standardized; ranked by absolute coefficient magnitude; global associations, not causal effects)."
+      },
+      {
+        "feature": "transaction_type__type_CASH_OUT",
+        "importance": 4.277843952178955,
+        "method": "Signed Logistic Regression coefficients (numeric features standardized; transaction-type one-hot features not standardized; ranked by absolute coefficient magnitude; global associations, not causal effects)."
+      },
+      {
+        "feature": "numeric__receiver_history_available",
+        "importance": -0.9506753087043762,
+        "method": "Signed Logistic Regression coefficients (numeric features standardized; transaction-type one-hot features not standardized; ranked by absolute coefficient magnitude; global associations, not causal effects)."
+      },
+      {
+        "feature": "numeric__amount",
+        "importance": 0.7756941914558411,
+        "method": "Signed Logistic Regression coefficients (numeric features standardized; transaction-type one-hot features not standardized; ranked by absolute coefficient magnitude; global associations, not causal effects)."
+      },
+      {
+        "feature": "numeric__receiver_previous_tx_count",
+        "importance": -0.2977575361728668,
+        "method": "Signed Logistic Regression coefficients (numeric features standardized; transaction-type one-hot features not standardized; ranked by absolute coefficient magnitude; global associations, not causal effects)."
+      },
+      {
+        "feature": "transaction_type__type_DEBIT",
+        "importance": -0.23019619286060333,
+        "method": "Signed Logistic Regression coefficients (numeric features standardized; transaction-type one-hot features not standardized; ranked by absolute coefficient magnitude; global associations, not causal effects)."
+      },
+      {
+        "feature": "numeric__step",
+        "importance": -0.15138494968414307,
+        "method": "Signed Logistic Regression coefficients (numeric features standardized; transaction-type one-hot features not standardized; ranked by absolute coefficient magnitude; global associations, not causal effects)."
+      },
+      {
+        "feature": "numeric__amount_log",
+        "importance": -0.0876053124666214,
+        "method": "Signed Logistic Regression coefficients (numeric features standardized; transaction-type one-hot features not standardized; ranked by absolute coefficient magnitude; global associations, not causal effects)."
+      },
+      {
+        "feature": "numeric__sender_previous_avg_amount",
+        "importance": -0.020527545362710953,
+        "method": "Signed Logistic Regression coefficients (numeric features standardized; transaction-type one-hot features not standardized; ranked by absolute coefficient magnitude; global associations, not causal effects)."
+      },
+      {
+        "feature": "numeric__sender_previous_tx_count",
+        "importance": 0.0074214325286448,
+        "method": "Signed Logistic Regression coefficients (numeric features standardized; transaction-type one-hot features not standardized; ranked by absolute coefficient magnitude; global associations, not causal effects)."
+      },
+      {
+        "feature": "numeric__sender_history_available",
+        "importance": 0.0074214325286448,
+        "method": "Signed Logistic Regression coefficients (numeric features standardized; transaction-type one-hot features not standardized; ranked by absolute coefficient magnitude; global associations, not causal effects)."
+      },
+      {
+        "feature": "numeric__amount_vs_sender_previous_avg",
+        "importance": 0.0002709532273001969,
+        "method": "Signed Logistic Regression coefficients (numeric features standardized; transaction-type one-hot features not standardized; ranked by absolute coefficient magnitude; global associations, not causal effects)."
+      }
+    ],
+    "lightgbm": [
+      {
+        "feature": "amount_log",
+        "importance": 1501067.6926651,
+        "method": "LightGBM gain importance (global, not causal)"
+      },
+      {
+        "feature": "type_TRANSFER",
+        "importance": 1325494.1595573425,
+        "method": "LightGBM gain importance (global, not causal)"
+      },
+      {
+        "feature": "type_CASH_OUT",
+        "importance": 1053542.3654708862,
+        "method": "LightGBM gain importance (global, not causal)"
+      },
+      {
+        "feature": "step",
+        "importance": 794541.361492157,
+        "method": "LightGBM gain importance (global, not causal)"
+      },
+      {
+        "feature": "receiver_history_available",
+        "importance": 447625.207572937,
+        "method": "LightGBM gain importance (global, not causal)"
+      },
+      {
+        "feature": "amount",
+        "importance": 264370.52881240845,
+        "method": "LightGBM gain importance (global, not causal)"
+      },
+      {
+        "feature": "type_CASH_IN",
+        "importance": 169359.84512329102,
+        "method": "LightGBM gain importance (global, not causal)"
+      },
+      {
+        "feature": "type_PAYMENT",
+        "importance": 141910.20245361328,
+        "method": "LightGBM gain importance (global, not causal)"
+      },
+      {
+        "feature": "receiver_previous_tx_count",
+        "importance": 115125.79135131836,
+        "method": "LightGBM gain importance (global, not causal)"
+      },
+      {
+        "feature": "sender_previous_avg_amount",
+        "importance": 679.3821105957031,
+        "method": "LightGBM gain importance (global, not causal)"
+      },
+      {
+        "feature": "type_DEBIT",
+        "importance": 218.9530029296875,
+        "method": "LightGBM gain importance (global, not causal)"
+      },
+      {
+        "feature": "amount_vs_sender_previous_avg",
+        "importance": 89.70870018005371,
+        "method": "LightGBM gain importance (global, not causal)"
+      },
+      {
+        "feature": "sender_previous_tx_count",
+        "importance": 0.0,
+        "method": "LightGBM gain importance (global, not causal)"
+      },
+      {
+        "feature": "sender_history_available",
+        "importance": 0.0,
+        "method": "LightGBM gain importance (global, not causal)"
+      }
+    ]
+  },
+  "explainability_note": "These are global model-based importances, not causal or per-transaction explanations. SHAP was not run because the environment has limited available memory and these baselines already provide global importance measures.",
+  "artifacts": {
+    "logistic_regression": "models\\logistic_regression_v2.joblib",
+    "lightgbm": "models\\lightgbm_v2.joblib",
+    "evaluation_report": "reports\\model_evaluation_v2.json"
+  }
+}
