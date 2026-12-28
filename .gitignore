@@ -1,0 +1,49 @@
+# Python bytecode and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+.venv/
+venv/
+env/
+
+# Local secrets and editor/OS files
+.env
+.env.*
+!.env.example
+context.md
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+secrets/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Raw and processed data must stay out of Git
+data/raw/
+data/processed/
+*.parquet
+*.feather
+*.xlsx
+
+# Generated model artifacts and temporary files
+models/
+*.pkl
+*.joblib
+*.model
+*.tmp
+*.sqlite
+*.db
+temp/
+tmp/
+
+# Keep generated reports local too
+reports/*
+!reports/.gitkeep
