@@ -172,6 +172,10 @@ A response from the saved model for this example is:
 
 The score is uncalibrated and must not be interpreted as a calibrated real-world fraud probability. Requests with invalid or extra fields return HTTP 422. If the prediction engine is unavailable, the API returns HTTP 503. Unexpected prediction errors return a generic HTTP 500 response.
 
+### Public API pages
+
+After the latest application changes have been deployed, use the [project homepage](https://fintech-transaction-risk-engine.onrender.com/), [Swagger UI](https://fintech-transaction-risk-engine.onrender.com/docs), [ReDoc reference](https://fintech-transaction-risk-engine.onrender.com/redoc), and [developer integration guide](https://fintech-transaction-risk-engine.onrender.com/guide). These pages are served by the same FastAPI application.
+
 ## 9. Deployment on Render
 
 The repository includes a Python version pin in .python-version and a runtime-only dependency list in requirements-render.txt. The separate runtime list leaves development and analysis packages in requirements.txt.
@@ -188,7 +192,7 @@ For a Render Python Web Service, use:
 
 Render provides PORT to the web service. No other application environment variables are required by this API.
 
-The GitHub Actions workflow at .github/workflows/render-readiness.yml is configured to use Ubuntu and Python 3.12.10, install runtime and test-only dependencies, run pip check and the ordinary suite, then start the API and check its health and prediction endpoint. The workflow has not yet been verified by a successful GitHub Actions run. This project is not currently described as deployed to Render.
+The GitHub Actions workflow at .github/workflows/render-readiness.yml is configured to use Ubuntu and Python 3.12.10, install runtime and test-only dependencies, run pip check and the ordinary suite, then start the API and check its health and prediction endpoint. The workflow has not yet been verified by a successful GitHub Actions run. The API is deployed on Render; the homepage and guide links above reflect this source update and require it to be deployed before those new pages are available.
 
 ## 10. Repository structure
 
@@ -233,7 +237,7 @@ Run the ordinary suite on Windows:
 
     .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 
-The latest local ordinary run on Windows reported 56 passed, 2 skipped, and 0 failed. The skips are the opt-in real-data tests, which require local prepared test files and environment flags.
+The latest local ordinary run on Windows reported 58 passed, 2 skipped, and 0 failed. The skips are the opt-in real-data tests, which require local prepared test files and environment flags.
 
 To run the real PaySim inference smoke test:
 
@@ -266,7 +270,7 @@ These commands process millions of rows. They are not needed to run the API when
 - **Temporal shift:** Fraud prevalence differs between validation and test periods. The existing two-window validation analysis is useful for inspection, but it does not prove stability across new periods or datasets.
 - **External history requirement:** The API does not own a transaction stream or historical state store. A real integration would need an upstream component to calculate the six features using strictly earlier transactions and consistent same-step snapshots.
 - **Public API controls:** The API has no authentication, rate limiting, or explicit request-size limit. It is not intended for unrestricted or sensitive production traffic.
-- **Deployment verification:** The GitHub Actions workflow has not yet completed a successful Ubuntu run, and the API has not been deployed to Render.
+- **Deployment verification:** The GitHub Actions workflow has not yet completed a successful Ubuntu run. The homepage and guide in this source update still need a new Render deploy before they are available at the public links above.
 
 Useful future work includes evaluating calibration on representative data, assessing performance across additional chronological periods, and designing a separate history service and public API protections before production-oriented use.
 

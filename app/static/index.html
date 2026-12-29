@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A portfolio demonstration of transaction risk scoring with synthetic PaySim data.">
+  <title>Fintech Transaction Risk Engine</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Fintech Risk Engine home"><span class="brand-mark">FR</span><span>Fintech Risk Engine</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#workflow">How it works</a>
+      <a href="/guide">API guide</a>
+      <a href="/docs">API docs</a>
+      <a class="nav-button" href="/health">Service health</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> MACHINE LEARNING PORTFOLIO PROJECT</p>
+        <h1>Fintech Transaction Risk &amp; Fraud Detection Engine</h1>
+        <p class="hero-text">A machine-learning API that evaluates transaction risk with a LightGBM model trained on synthetic PaySim data.</p>
+        <div class="actions">
+          <a class="button primary" href="/guide">Read the API guide <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="/docs">Open interactive docs</a>
+        </div>
+        <p class="hero-note">The score is an uncalibrated model score, not a real-world fraud probability.</p>
+      </div>
+      <aside class="score-card" aria-label="Example API response">
+        <div class="card-top"><span>EXAMPLE RESPONSE</span><span class="pill">JSON</span></div>
+        <div class="score-label">Model score</div>
+        <div class="score-value">0.0077</div>
+        <div class="meter"><span></span></div>
+        <div class="score-row"><span>Selected threshold</span><strong>0.9821</strong></div>
+        <div class="score-row"><span>Threshold exceeded</span><strong class="no">No</strong></div>
+        <p class="card-caption">Illustrative response from the saved model.</p>
+      </aside>
+    </section>
+
+    <section id="workflow" class="section wrap">
+      <div class="section-heading"><p class="eyebrow">THE WORKFLOW</p><h2>From transaction details to a risk score</h2><p>The API prepares the inputs in the same feature order used during training, then compares the model score with a fixed validation-selected threshold.</p></div>
+      <div class="flow-grid">
+        <article class="flow-card"><span class="flow-number">01</span><h3>Provide inputs</h3><p>Send the amount, step, transaction type, and six historical features.</p></article>
+        <article class="flow-card"><span class="flow-number">02</span><h3>Score the request</h3><p>The saved LightGBM model returns an uncalibrated score from 0 to 1.</p></article>
+        <article class="flow-card"><span class="flow-number">03</span><h3>Review the result</h3><p>See the score, selected threshold, and whether the score reaches it.</p></article>
+      </div>
+    </section>
+
+    <section class="callout wrap">
+      <div><p class="eyebrow">IMPORTANT CONTEXT</p><h2>History comes from the caller</h2><p>This demo does not store transactions or calculate history. Supply the six historical values from a trusted snapshot of strictly earlier hourly steps. Transactions in the same step must share the same prior-history snapshot.</p></div>
+      <a class="button dark" href="/guide#historical-features">Understand the inputs <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section class="explore wrap">
+      <div class="section-heading"><p class="eyebrow">EXPLORE THE PROJECT</p><h2>Choose where to go next</h2></div>
+      <div class="link-grid">
+        <a class="link-card" href="/guide"><span class="link-icon">↗</span><h3>Developer guide</h3><p>Request fields, examples, responses, and error codes.</p></a>
+        <a class="link-card" href="/docs"><span class="link-icon">⌘</span><h3>Swagger UI</h3><p>Inspect the OpenAPI schema and try the endpoints.</p></a>
+        <a class="link-card" href="/redoc"><span class="link-icon">▤</span><h3>ReDoc</h3><p>Browse a readable reference for the API contract.</p></a>
+        <a class="link-card" href="https://github.com/mairajfatima/fintech-transaction-risk-engine" target="_blank" rel="noopener noreferrer"><span class="link-icon">⌁</span><h3>Source on GitHub</h3><p>Review the code, tests, and project documentation.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="/"><span class="brand-mark">FR</span><span>Fintech Risk Engine</span></a><p>Portfolio demonstration using synthetic PaySim data. Not a production fraud service.</p><a href="/guide">API integration guide →</a></div></footer>
+</body>
+</html>

@@ -51,6 +51,68 @@ class PredictionApiTests(unittest.TestCase):
     def client_with_factory(self, factory):
         return TestClient(create_app(engine_factory=factory))
 
+    def test_homepage_and_developer_guide_are_served(self) -> None:
+        with self.client_with_factory(FakePredictionEngine) as client:
+            home = client.get("/")
+            guide = client.get("/guide")
+            stylesheet = client.get("/static/styles.css")
+
+        self.assertEqual(home.status_code, 200)
+        self.assertIn("text/html", home.headers["content-type"])
+        self.assertIn("Fintech Risk Engine", home.text)
+        self.assertIn('href="/guide"', home.text)
+        self.assertIn('href="/docs"', home.text)
+        self.assertIn('href="/redoc"', home.text)
+        self.assertIn('href="/health"', home.text)
+        self.assertIn("https://github.com/mairajfatima/fintech-transaction-risk-engine", home.text)
+        self.assertIn("uncalibrated model score", home.text)
+        self.assertEqual(guide.status_code, 200)
+        for field in (
+            "amount", "step", "type", "sender_previous_tx_count",
+            "receiver_previous_tx_count", "sender_previous_avg_amount",
+            "amount_vs_sender_previous_avg", "sender_history_available",
+            "receiver_history_available", "score", "threshold", "threshold_exceeded",
+        ):
+            with self.subTest(field=field):
+                self.assertIn(field, guide.text)
+        self.assertIn("sender_previous_tx_count", guide.text)
+        self.assertIn("Python", guide.text)
+        self.assertIn("JavaScript", guide.text)
+        self.assertIn("<td>422</td>", guide.text)
+        self.assertIn("<td>503</td>", guide.text)
+        self.assertIn("illustrative", guide.text.lower())
+        self.assertEqual(stylesheet.status_code, 200)
+        self.assertIn("text/css", stylesheet.headers["content-type"])
+
+    def test_swagger_redoc_and_openapi_describe_the_api(self) -> None:
+        with self.client_with_factory(FakePredictionEngine) as client:
+            swagger = client.get("/docs")
+            redoc = client.get("/redoc")
+            schema_response = client.get("/openapi.json")
+
+        self.assertEqual(swagger.status_code, 200)
+        self.assertEqual(redoc.status_code, 200)
+        self.assertEqual(schema_response.status_code, 200)
+        schema = schema_response.json()
+        self.assertIn("six caller-supplied historical features", schema["info"]["description"])
+        predict_operation = schema["paths"]["/predict"]["post"]
+        self.assertEqual(predict_operation["summary"], "Score one transaction")
+        self.assertIn("does not", predict_operation["description"])
+        request_schema = predict_operation["requestBody"]["content"]["application/json"]["schema"]
+        request_schema = schema["components"]["schemas"][request_schema["$ref"].split("/")[-1]]
+        self.assertIn("examples", request_schema)
+        for field_schema in request_schema["properties"].values():
+            self.assertTrue(field_schema.get("description"))
+            self.assertTrue(field_schema.get("examples"))
+        response_ref = predict_operation["responses"]["200"]["content"]["application/json"]["schema"]["$ref"]
+        response_schema = schema["components"]["schemas"][response_ref.split("/")[-1]]
+        self.assertIn("examples", response_schema)
+        health_schema = schema["components"]["schemas"]["HealthResponse"]
+        self.assertIn("examples", health_schema)
+        for field_schema in health_schema["properties"].values():
+            self.assertTrue(field_schema.get("description"))
+            self.assertTrue(field_schema.get("examples"))
+
     def test_health_reports_initialized_engine(self) -> None:
         engine = FakePredictionEngine()
         with self.client_with_factory(lambda: engine) as client:
@@ -139,9 +201,13 @@ class PredictionApiTests(unittest.TestCase):
             raise RuntimeError("private path: C:\\private\\model.joblib")
 
         with self.client_with_factory(failing_factory) as client:
+            homepage_response = client.get("/")
+            guide_response = client.get("/guide")
             health_response = client.get("/health")
             prediction_response = client.post("/predict", json=valid_test_request())
 
+        self.assertEqual(homepage_response.status_code, 200)
+        self.assertEqual(guide_response.status_code, 200)
         self.assertEqual(health_response.status_code, 503)
         self.assertEqual(
             health_response.json(),
